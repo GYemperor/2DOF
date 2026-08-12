@@ -1,0 +1,6 @@
+PyQt6>=6.4.0
+pyqtgraph>=0.13.0
+PyOpenGL>=3.1.7
+pyserial>=3.5
+numpy>=1.22.0
+opencv-python>=4.5.0

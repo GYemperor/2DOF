@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="System-Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="2自由度 MG90S 舵机云台摄像头系统 — 系统架构 (System Architecture)" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="120" y="20" width="660" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user" value="用户 (User)&#xa;点击半球 / 方向按钮 / 观察摄像头画面" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="80" width="320" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="upper" value="上层应用 (Upper Layer) — dof_gui.py&#xa;Python + PyQt6 + pyqtgraph(OpenGL) + OpenCV&#xa;摄像头背景 · 透明 3D 半球叠加 · 方向按钮(15°/次) · 复位 90/90" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="230" y="200" width="440" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="middle" value="软件中间层 (Middle Layer) — kinematics.py&#xa;射线反投影 · 射线↔半球求交(-X 半球, X≤0)&#xa;坐标→舵机角度: pan=arccos(y/r), tilt=arccos(z/r) · 限幅 clip[0,180]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="230" y="360" width="440" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bottom" value="软件底层 (Bottom Layer) — dof_pwm.py&#xa;解析 $CMD 帧 · 角度→PWM 脉宽 (0.5~2.5ms) · UART 下发&#xa;pulse_us = 500 + 角度/180 × 2000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="230" y="520" width="440" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="boundary" value="━━━━━━━━━━ 物理边界 (Physical Boundary): UART / USB Serial ━━━━━━━━━━" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="150" y="700" width="600" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mcu" value="下位机固件 (Firmware) — 微控制器 MCU (ESP32 / Arduino)&#xa;接收 UART 帧 P#&lt;channel&gt;-&lt;pulse_us&gt; · 生成 50Hz PWM 波形" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="230" y="760" width="440" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="servoPan" value="水平舵机 (Pan)&#xa;PWM 通道1&#xa;0°~180°" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="900" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="servoTilt" value="俯仰舵机 (Tilt)&#xa;PWM 通道2&#xa;0°~180°" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="900" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="camera" value="摄像头镜头 (Camera Lens)&#xa;随云台朝向实时调整" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1030" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_user_upper" value="交互输入 / 姿态回显" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="user" target="upper">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_upper_middle" value="内部帧 $CMD,pan,tilt\n" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="upper" target="middle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_middle_bottom" value="舵机角度 0~180°" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="middle" target="bottom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_bottom_mcu" value="UART 帧 P#&lt;channel&gt;-&lt;pulse_us&gt;\r\n · 115200 8N1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;flowAnimation=1;" edge="1" parent="1" source="bottom" target="mcu">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-40" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_mcu_pan" value="PWM 通道1 (50Hz)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="mcu" target="servoPan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mcu_tilt" value="PWM 通道2 (50Hz)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="mcu" target="servoTilt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_pan_cam" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="servoPan" target="camera">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_tilt_cam" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="servoTilt" target="camera">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
